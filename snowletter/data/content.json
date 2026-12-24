@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-21T06:28:27.615Z",
+  "content": {
+    "meta": {
+      "brand": "雪夜来信",
+      "brandEn": "NOËL LETTERS",
+      "year": "2026",
+      "dateLabel": "2026.12.25",
+      "weekday": "FRIDAY",
+      "pageTitle": "雪夜来信 · 把整个冬天寄给你",
+      "pageDescription": "一封会下雪的圣诞来信：摇一摇水晶球，拆开手写信，点亮三件小事，再选一颗星愿彩球。"
+    },
+    "hero": {
+      "eyebrow": "2026 · 冬夜限定",
+      "recipientLabel": "致",
+      "recipient": "特别的你",
+      "titleTop": "把整个冬天",
+      "titleBottom": "寄给你",
+      "description": "雪落在松枝上，钟声走过小城。今晚不必赶路，拆开这封从雪夜寄来的信，把这一年的温柔，好好收下。",
+      "primaryLabel": "拆开来信",
+      "secondaryLabel": "摇落一场雪",
+      "dateCaption": "圣诞夜",
+      "globePlaque": "NOËL · 2026",
+      "globeHint": "轻触水晶球，摇落一场雪",
+      "scrollHint": "慢慢往下，还有一封信和六颗星愿",
+      "countdownLabel": "距离圣诞",
+      "countdownToday": "今夜正好 · 圣诞快乐"
+    },
+    "letter": {
+      "eyebrow": "A LETTER FROM THE NORTH",
+      "sectionTitle": "一封从雪国寄来的信",
+      "sectionIntro": "把这一年没来得及说的话，都折进这一页纸里。",
+      "envelopeTo": "致 特别的你",
+      "envelopeHint": "轻触封蜡，拆开来信",
+      "title": "写给今晚的你",
+      "greeting": "亲爱的你：",
+      "body": "见字如面。\n\n此刻，雪正轻轻落在窗沿。我把今年收集到的星光、松香和热可可的甜，连同这一整年的挂念，一并装进了这封信里。\n\n长大以后，我们很少再向圣诞老人许愿。但没关系，今晚你可以只做一个被偏爱的小孩：把疲惫放在门外，把心愿写在雪地上，剩下的，交给风声和铃铛。\n\n愿你往后的日子，有热汤，有晚灯，有人懂你的沉默，也有人接住你的欢喜。就算冬天很长，也总有一束光，专程为你而来。",
+      "closing": "圣诞快乐。\n愿你被这个冬天，温柔以待。",
+      "signature": "—— 在雪夜为你留灯的圣诞老人",
+      "date": "写于大雪落下的夜晚",
+      "ps": "P.S. 听说，认真读完信的人，明天会收到一颗糖。",
+      "closeLabel": "把信收好"
+    },
+    "moments": {
+      "eyebrow": "THREE LITTLE THINGS",
+      "title": "今晚，只做三件小事",
+      "intro": "不必把节日过得很满。留一点时间，给这些微小却发光的事。",
+      "progressLabel": "今夜的仪式",
+      "items": [
+        {
+          "title": "慢慢喝完一杯热饮",
+          "text": "让热可可的甜，从指尖一直暖到心里。",
+          "doneLabel": "已点亮 · 暖意到手"
+        },
+        {
+          "title": "给惦记的人发一句问候",
+          "text": "不用很长，一句“最近好吗”就够。想念，应该被听见。",
+          "doneLabel": "已点亮 · 心意送达"
+        },
+        {
+          "title": "允许自己什么都不做",
+          "text": "关掉提醒，窝进柔软的角落。今晚，你只需要好好休息。",
+          "doneLabel": "已点亮 · 松弛下来"
+        }
+      ]
+    },
+    "wishes": {
+      "eyebrow": "SIX LITTLE WISHES",
+      "title": "雪夜里，藏着六颗星愿",
+      "intro": "轻点树上的彩球，拆开一句只属于今晚的悄悄话。",
+      "placeholder": "挑一颗喜欢的彩球，听听雪夜的悄悄话。",
+      "placeholderHint": "每一颗，都为你亮着。",
+      "selectedHint": "再挑一颗，收下另一句祝福。",
+      "items": [
+        {
+          "label": "给此刻的你",
+          "text": "你值得所有不期而遇的温暖。"
+        },
+        {
+          "label": "给正在赶路的你",
+          "text": "慢慢来，好运正在雪地里赶路。"
+        },
+        {
+          "label": "给有些疲惫的你",
+          "text": "不必时时发光，你本身就已经很明亮。"
+        },
+        {
+          "label": "给心里有牵挂的你",
+          "text": "会有人穿过风雪，只为与你并肩看灯。"
+        },
+        {
+          "label": "给认真生活的你",
+          "text": "今年所有的遗憾，都是明年惊喜的铺垫。"
+        },
+        {
+          "label": "给每一个明天的你",
+          "text": "愿你平安，不止今夜；愿你快乐，不止圣诞。"
+        }
+      ]
+    },
+    "closing": {
+      "marquee": "MERRY CHRISTMAS · 平安喜乐 · 得偿所愿 · 今夜好梦 ·",
+      "eyebrow": "MAY YOUR DAYS BE MERRY & BRIGHT",
+      "title": "愿你的十二月",
+      "titleAccent": "有雪，有光，有盼头。",
+      "note": "如果今晚只能许一个愿望，那就愿你平安、自由、常常欢喜。",
+      "signature": "雪夜来信 · 为特别的你而写",
+      "footerSmall": "MADE WITH LOVE UNDER THE MISTLETOE · 2026",
+      "adminLabel": "内容后台",
+      "backToTopLabel": "再看一眼雪景"
+    },
+    "settings": {
+      "showCountdown": true,
+      "snowfall": true
+    }
+  }
+}

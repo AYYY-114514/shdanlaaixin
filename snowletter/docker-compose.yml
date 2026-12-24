@@ -1,0 +1,18 @@
+services:
+  snowletter:
+    build: .
+    container_name: snowletter
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-}"
+      PUBLIC_URL: "${PUBLIC_URL:-}"
+      TRUST_PROXY: "${TRUST_PROXY:-0}"
+      SESSION_DAYS: "${SESSION_DAYS:-7}"
+      AUTH_MAX_ATTEMPTS: "${AUTH_MAX_ATTEMPTS:-10}"
+    volumes:
+      - snowletter-data:/app/var
+
+volumes:
+  snowletter-data:

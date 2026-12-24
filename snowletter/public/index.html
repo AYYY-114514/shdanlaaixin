@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071713">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" id="metaDescription" content="一封会下雪的圣诞来信：摇一摇水晶球，拆开手写信，点亮三件小事，再选一颗星愿彩球。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="雪夜来信">
+  <meta property="og:type" content="website">
+  <meta property="og:title" id="ogTitle" content="雪夜来信 · 把整个冬天寄给你">
+  <meta property="og:description" id="ogDescription" content="一封会下雪的圣诞来信：摇一摇水晶球，拆开手写信，点亮三件小事，再选一颗星愿彩球。">
+  <title id="pageTitle">雪夜来信 · 把整个冬天寄给你</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body class="page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <noscript><p class="noscript-note">请开启浏览器的 JavaScript 后刷新页面，雪夜里的互动内容才能完整呈现。</p></noscript>
+
+  <!-- 图标库：全部内嵌，无外部图片或字体依赖 -->
+  <svg class="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 12h15M13 6l6 6-6 6"/>
+      </symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 4v15M6 13l6 6 6-6"/>
+      </symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20V5M6 11l6-6 6 6"/>
+      </symbol>
+      <symbol id="i-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5M3 10.5l3.8-.6-.6-3.8M21 13.5l-3.8.6.6 3.8M3 13.5l3.8.6-.6 3.8M21 10.5l-3.8-.6.6-3.8"/>
+      </symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 1.8c.7 5.3 2.9 8 8.2 9.2-5.3 1.2-7.5 3.9-8.2 9.2-.7-5.3-2.9-8-8.2-9.2 5.3-1.2 7.5-3.9 8.2-9.2Z"/>
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor">
+        <path d="m12 2.6 2.8 5.9 6.5.8-4.8 4.5 1.2 6.4L12 17.1l-5.7 3.1 1.2-6.4-4.8-4.5 6.5-.8L12 2.6Z"/>
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m4.5 12.5 5 5L20 6.8"/>
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4.5" y="10" width="15" height="10.5" rx="2.5"/>
+        <path d="M8 10V7.5a4 4 0 0 1 8 0V10M12 14v3"/>
+      </symbol>
+      <symbol id="i-flower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 13c-2.2-5.2-6.5-5.8-6.5-2.3 0 2.8 3.2 3.7 6.5 2.3Zm0 0c2.2-5.2 6.5-5.8 6.5-2.3 0 2.8-3.2 3.7-6.5 2.3Zm0 0c-4.8-2-7.3 1.8-4.4 4 2 1.5 4.1-.6 4.4-4Zm0 0c4.8-2 7.3 1.8 4.4 4-2 1.5-4.1-.6-4.4-4ZM12 13V5m0 8v7"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- 顶部导航 -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a class="brand" href="#top" aria-label="雪夜来信 · 回到顶部">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="19.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M21 8c.8 6.6 3.1 9.9 9.8 11.4-6.7 1.5-9 4.8-9.8 11.4-.8-6.6-3.1-9.9-9.8-11.4C17.9 17.9 20.2 14.6 21 8Z" fill="currentColor"/><circle cx="30.6" cy="10.7" r="1.4" fill="currentColor"/></svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__zh" data-bind="meta.brand">雪夜来信</span>
+          <span class="brand__en" data-bind="meta.brandEn">NOËL LETTERS</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="页面导航">
+        <a href="#top">雪景</a>
+        <a href="#letter">来信</a>
+        <a href="#rituals">小事</a>
+        <a href="#wishes">星愿</a>
+      </nav>
+
+      <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="开启雪夜铃音">
+        <span class="music-toggle__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="music-toggle__text">雪夜铃音</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ───────────── 首屏：雪夜与水晶球 ───────────── -->
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="hero__glow hero__glow--wine"></span>
+        <span class="hero__glow hero__glow--gold"></span>
+        <span class="hero__glow hero__glow--blue"></span>
+        <span class="hero__ghost" data-bind="meta.year">2026</span>
+        <svg class="hero__constellation hero__constellation--one" viewBox="0 0 220 170">
+          <path d="M12 110 56 64 104 92 148 34 204 68M56 64 70 18M104 92 92 146" fill="none" stroke="currentColor" stroke-width=".8"/>
+          <g fill="currentColor"><circle cx="12" cy="110" r="2"/><circle cx="56" cy="64" r="3"/><circle cx="104" cy="92" r="2"/><circle cx="148" cy="34" r="2.4"/><circle cx="204" cy="68" r="2"/><circle cx="70" cy="18" r="1.6"/><circle cx="92" cy="146" r="1.5"/></g>
+        </svg>
+        <svg class="hero__constellation hero__constellation--two" viewBox="0 0 150 180">
+          <path d="M18 18 64 62 44 112 112 154 136 76 84 42" fill="none" stroke="currentColor" stroke-width=".7"/>
+          <g fill="currentColor"><circle cx="18" cy="18" r="1.7"/><circle cx="64" cy="62" r="2.4"/><circle cx="44" cy="112" r="1.6"/><circle cx="112" cy="154" r="2"/><circle cx="136" cy="76" r="1.4"/><circle cx="84" cy="42" r="1.4"/></g>
+        </svg>
+        <span class="hero__vertical">DECEMBER · TWENTY-FIVE · WINTER</span>
+      </div>
+
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow hero__eyebrow"><span class="eyebrow__line" aria-hidden="true"></span><span data-bind="hero.eyebrow">2026 · 冬夜限定</span></p>
+          <p class="recipient">
+            <span class="recipient__label" data-bind="hero.recipientLabel">致</span>
+            <span class="recipient__dot" aria-hidden="true">✦</span>
+            <span class="recipient__name" data-bind="hero.recipient">特别的你</span>
+          </p>
+          <h1 class="hero__title" id="heroTitle">
+            <span class="hero__title-line" data-bind="hero.titleTop">把整个冬天</span>
+            <span class="hero__title-line hero__title-line--accent">
+              <span data-bind="hero.titleBottom">寄给你</span>
+              <svg class="hero__title-star" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 1.5c1 8.5 4.3 12.7 16.5 16.5C22.3 21.8 19 26 18 34.5 17 26 13.7 21.8 1.5 18 13.7 14.2 17 10 18 1.5Z" fill="currentColor"/></svg>
+            </span>
+          </h1>
+          <p class="hero__desc" data-bind="hero.description">雪落在松枝上，钟声走过小城。今晚不必赶路，拆开这封从雪夜寄来的信，把这一年的温柔，好好收下。</p>
+
+          <div class="hero__actions">
+            <button class="btn btn--primary" type="button" data-action="open-letter">
+              <span data-bind="hero.primaryLabel">拆开来信</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </button>
+            <button class="btn btn--ghost" type="button" data-action="shake">
+              <svg class="icon" aria-hidden="true"><use href="#i-snow"></use></svg>
+              <span data-bind="hero.secondaryLabel">摇落一场雪</span>
+            </button>
+          </div>
+
+          <div class="hero__date-line" aria-hidden="true">
+            <span class="hero__date-day" data-bind="meta.dateLabel">2026.12.25</span>
+            <span class="hero__date-rule"></span>
+            <span><span data-bind="meta.weekday">FRIDAY</span> · <span data-bind="hero.dateCaption">圣诞夜</span></span>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="globe-wrap" id="globeWrap">
+            <span class="gift-tag" aria-hidden="true">
+              <span class="gift-tag__hole"></span>
+              <span class="gift-tag__to">TO</span>
+              <strong class="gift-tag__name" data-bind="hero.recipient">特别的你</strong>
+              <span class="gift-tag__from">FROM SANTA</span>
+            </span>
+
+            <button class="globe-stage" id="globeStage" type="button" aria-label="摇一摇水晶球，下一场雪">
+              <span class="globe">
+                <span class="globe__orb">
+                  <span class="globe__scene">
+                    <!-- 原创雪国水晶球插画：雪山、邮局小屋、教堂、邮筒、雪人和松林 -->
+                    <svg class="globe__svg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                      <defs>
+                        <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0" stop-color="#06111f"/>
+                          <stop offset=".43" stop-color="#102b49"/>
+                          <stop offset=".78" stop-color="#31516b"/>
+                          <stop offset="1" stop-color="#8295a0"/>
+                        </linearGradient>
+                        <radialGradient id="gMoonHalo">
+                          <stop offset="0" stop-color="#ffe5a8" stop-opacity=".5"/>
+                          <stop offset=".45" stop-color="#ffe4ad" stop-opacity=".16"/>
+                          <stop offset="1" stop-color="#ffe4ad" stop-opacity="0"/>
+                        </radialGradient>
+                        <radialGradient id="gMoon" cx=".36" cy=".32" r=".82">
+                          <stop offset="0" stop-color="#fff8df"/>
+                          <stop offset=".6" stop-color="#f3d9a2"/>
+                          <stop offset="1" stop-color="#dbb474"/>
+                        </radialGradient>
+                        <linearGradient id="gAuroraA" x1="0" y1="0" x2="1" y2="0">
+                          <stop offset="0" stop-color="#62c9b5" stop-opacity="0"/>
+                          <stop offset=".35" stop-color="#70d0bc" stop-opacity=".65"/>
+                          <stop offset=".7" stop-color="#87bdd9" stop-opacity=".3"/>
+                          <stop offset="1" stop-color="#87bdd9" stop-opacity="0"/>
+                        </linearGradient>
+                        <linearGradient id="gAuroraB" x1="0" y1="0" x2="1" y2="0">
+                          <stop offset="0" stop-color="#f1c87c" stop-opacity="0"/>
+                          <stop offset=".55" stop-color="#e7ba7c" stop-opacity=".28"/>
+                          <stop offset="1" stop-color="#e7ba7c" stop-opacity="0"/>
+                        </linearGradient>
+                        <linearGradient id="gMountainFar" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0" stop-color="#426783"/>
+                          <stop offset="1" stop-color="#203e5b"/>
+                        </linearGradient>
+                        <linearGradient id="gMountainMid" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0" stop-color="#294d6b"/>
+                          <stop offset="1" stop-color="#17334f"/>
+                        </linearGradient>
+                        <linearGradient id="gSnowBack" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0" stop-color="#a9c4da"/>
+                          <stop offset=".45" stop-color="#c9dbe9"/>
+                          <stop offset="1" stop-color="#dce9f2"/>
+                        </linearGradient>
+                        <linearGradient id="gSnowFront" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0" stop-color="#e5eff6"/>
+                          <stop offset="1" stop-color="#b9d0e1"/>
+                        </linearGradient>
+                        <linearGradient id="gPath" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0" stop-color="#99b4cc"/>
+                          <stop offset="1" stop-color="#d6e4ef"/>
+                        </linearGradient>
+                        <linearGradient id="gRoofSnow" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0" stop-color="#fbfcfa"/>
+                          <stop offset="1" stop-color="#cddbeb"/>
+                        </linearGradient>
+                        <radialGradient id="gWindow">
+                          <stop offset="0" stop-color="#fff3ba"/>
+                          <stop offset=".55" stop-color="#ffc86d"/>
+                          <stop offset="1" stop-color="#e58b39"/>
+                        </radialGradient>
+                        <radialGradient id="gWarmHalo">
+                          <stop offset="0" stop-color="#ffc86d" stop-opacity=".48"/>
+                          <stop offset=".55" stop-color="#ffb05a" stop-opacity=".17"/>
+                          <stop offset="1" stop-color="#ffb05a" stop-opacity="0"/>
+                        </radialGradient>
+                        <radialGradient id="gLamp">
+                          <stop offset="0" stop-color="#fff8d7" stop-opacity=".9"/>
+                          <stop offset="1" stop-color="#ffd176" stop-opacity="0"/>
+                        </radialGradient>
+                        <filter id="fBlur24" x="-40%" y="-60%" width="180%" height="220%">
+                          <feGaussianBlur stdDeviation="24"/>
+                        </filter>
+                        <filter id="fBlur10" x="-60%" y="-80%" width="220%" height="260%">
+                          <feGaussianBlur stdDeviation="10"/>
+                        </filter>
+                        <filter id="fBlur4" x="-80%" y="-80%" width="260%" height="260%">
+                          <feGaussianBlur stdDeviation="4"/>
+                        </filter>
+                        <g id="gPine">
+                          <rect x="-7" y="102" width="14" height="32" rx="2" fill="#2a2223"/>
+                          <path d="M0-56-47 32H47Z" fill="#18434a"/>
+                          <path d="M0-28-61 79H61Z" fill="#11353f"/>
+                          <path d="M0 10-79 132H79Z" fill="#0c2c38"/>
+                          <path d="M0-56-29-3Q-19-9-10 1Q1-10 12 1Q22-7 29-3Z" fill="#e4eef5" opacity=".95"/>
+                          <path d="M-61 76Q-46 64-28 78Q-13 64 3 77Q20 65 39 77Q51 69 61 76L57 89H-57Z" fill="#d7e6f0" opacity=".85"/>
+                          <path d="M-78 126Q-55 111-33 129Q-13 112 8 128Q32 112 55 128Q67 119 79 127L74 138H-74Z" fill="#dce9f2" opacity=".9"/>
+                          <g fill="#f3ca7b" opacity=".85"><circle cx="-23" cy="50" r="3"/><circle cx="19" cy="66" r="2.5"/><circle cx="-37" cy="99" r="3.2"/><circle cx="34" cy="103" r="2.8"/></g>
+                        </g>
+                        <g id="gReindeer" fill="#06111e" stroke="#06111e" stroke-linecap="round">
+                          <ellipse cx="0" cy="0" rx="13" ry="5.5" stroke="none"/>
+                          <path d="M11-2 23-17 29-14 20-3Z" stroke="none"/>
+                          <path d="M25-18 21-27M25-18 31-23M23-23 29-29" fill="none" stroke-width="2"/>
+                          <path d="M-8 3-13 17M-2 4-5 17M7 3 12 15M11 1 20 11" fill="none" stroke-width="2.2"/>
+                          <path d="M-12-1Q-20-6-22 2" fill="none" stroke-width="1.8"/>
+                        </g>
+                      </defs>
+
+                      <!-- 夜空与极光 -->
+                      <rect width="600" height="600" fill="url(#gSky)"/>
+                      <g opacity=".55" filter="url(#fBlur24)">
+                        <path d="M-50 214C70 120 155 255 270 175S468 116 650 206" fill="none" stroke="url(#gAuroraA)" stroke-width="66"/>
+                        <path d="M-40 155C95 90 170 192 296 133S488 88 655 150" fill="none" stroke="url(#gAuroraB)" stroke-width="36"/>
+                        <path d="M40 250C160 182 238 276 360 218S530 170 650 240" fill="none" stroke="#4ba596" stroke-opacity=".28" stroke-width="30"/>
+                      </g>
+
+                      <!-- 星星 -->
+                      <g fill="#fff6dd">
+                        <circle cx="44" cy="62" r="1.5" opacity=".7"/><circle cx="86" cy="110" r="2" opacity=".9"/><circle cx="112" cy="42" r="1.3" opacity=".6"/>
+                        <circle cx="326" cy="44" r="1.8" opacity=".85"/><circle cx="365" cy="96" r="1.2" opacity=".6"/><circle cx="416" cy="40" r="1.5" opacity=".7"/>
+                        <circle cx="466" cy="86" r="2.2" opacity=".95"/><circle cx="536" cy="52" r="1.5" opacity=".7"/><circle cx="548" cy="136" r="1.8" opacity=".8"/>
+                        <circle cx="492" cy="182" r="1.3" opacity=".65"/><circle cx="58" cy="208" r="1.5" opacity=".6"/><circle cx="314" cy="142" r="1.3" opacity=".7"/>
+                        <circle cx="430" cy="226" r="1.4" opacity=".6"/><circle cx="562" cy="252" r="1.7" opacity=".65"/><circle cx="30" cy="294" r="1.2" opacity=".5"/>
+                        <path d="M128 70c.3 3 1.2 4.5 4.5 5.4-3.3.9-4.2 2.4-4.5 5.4-.3-3-1.2-4.5-4.5-5.4 3.3-.9 4.2-2.4 4.5-5.4Z" opacity=".88"/>
+                        <path d="M459 128c.25 2.5 1 3.8 3.8 4.5-2.8.8-3.55 2.1-3.8 4.6-.25-2.5-1-3.8-3.8-4.6 2.8-.7 3.55-2 3.8-4.5Z" opacity=".8"/>
+                        <path d="M284 96c.22 2.2.9 3.3 3.3 4-2.4.7-3.08 1.8-3.3 4-.22-2.2-.9-3.3-3.3-4 2.4-.7 3.08-1.8 3.3-4Z" opacity=".7"/>
+                      </g>
+
+                      <!-- 月亮与圣诞老人的雪橇剪影 -->
+                      <circle cx="187" cy="146" r="142" fill="url(#gMoonHalo)"/>
+                      <circle cx="187" cy="146" r="49" fill="url(#gMoon)"/>
+                      <g fill="#c49a5e" opacity=".3">
+                        <circle cx="171" cy="130" r="8"/><circle cx="203" cy="156" r="11"/><circle cx="184" cy="174" r="4.5"/><circle cx="207" cy="128" r="4"/><circle cx="163" cy="157" r="3.2"/>
+                      </g>
+                      <g transform="translate(380 115) rotate(-6)" opacity=".9">
+                        <g fill="#06111f">
+                          <path d="M0 0h50q9 13-3 24H4Q-7 22 0 0Z"/>
+                          <path d="M7 24q-7 14 8 14h50q9 0 6-8" fill="none" stroke="#06111f" stroke-width="3" stroke-linecap="round"/>
+                          <path d="M44-1l5-10" stroke="#06111f" stroke-width="2"/>
+                        </g>
+                        <path d="M-13 7C-32 2-46 7-72 0" fill="none" stroke="#8b7a66" stroke-width="1" opacity=".55"/>
+                        <use href="#gReindeer" transform="translate(-37 -5) scale(-.85 .85)"/>
+                        <use href="#gReindeer" transform="translate(-79 -14) scale(-.7 .7)"/>
+                        <use href="#gReindeer" transform="translate(-112 -20) scale(-.56 .56)"/>
+                      </g>
+
+                      <!-- 远山 -->
+                      <path d="M-20 413 62 326 121 364 194 294 253 358 325 310 390 370 494 288 620 376V560H-20Z" fill="url(#gMountainFar)" opacity=".88"/>
+                      <g fill="#d7e7f2" opacity=".55">
+                        <path d="m172 316 22-22 24 18-13-5-9 9-7-5Z"/><path d="m471 313 23-25 24 11-14-2-10 10-8-4Z"/><path d="m303 332 22-22 27 21-14-6-9 9-8-6Z"/>
+                      </g>
+                      <path d="M-30 448 55 384 128 406 220 350 300 408 376 362 470 420 552 380 630 428V560H-30Z" fill="url(#gMountainMid)" opacity=".95"/>
+
+                      <!-- 雪地后坡 -->
+                      <path d="M-20 450C95 402 193 427 301 433S500 403 620 443V630H-20Z" fill="url(#gSnowBack)"/>
+                      <path d="M-20 470C113 430 214 460 330 460S500 435 620 468" fill="none" stroke="#e9f2f8" stroke-opacity=".55" stroke-width="7"/>
+
+                      <!-- 远处冷杉 -->
+                      <use href="#gPine" transform="translate(160 408) scale(.52)"/>
+                      <use href="#gPine" transform="translate(460 405) scale(.55)"/>
+                      <use href="#gPine" transform="translate(567 395) scale(.7)"/>
+                      <use href="#gPine" transform="translate(34 390) scale(.74)"/>
+
+                      <!-- 雪国邮局小屋 -->
+                      <g transform="translate(196 354)">
+                        <ellipse cx="58" cy="48" rx="86" ry="56" fill="url(#gWarmHalo)"/>
+                        <path d="M94 10C84-4 107-10 96-27 89-38 105-43 100-56" fill="none" stroke="#eef5fb" stroke-opacity=".25" stroke-width="7" stroke-linecap="round"/>
+                        <rect x="84" y="13" width="16" height="36" rx="2" fill="#332525"/>
+                        <rect x="81" y="9" width="22" height="8" rx="3" fill="#f0f6fa"/>
+                        <rect x="11" y="42" width="94" height="64" rx="2" fill="#49322e"/>
+                        <path d="M11 66H105" stroke="#2c2022" stroke-opacity=".45" stroke-width="1.2"/>
+                        <path d="M-10 46 56 0 124 46Z" fill="url(#gRoofSnow)"/>
+                        <path d="M56 0 124 46H104L56 10 18 46H-10Z" fill="#f9fbfa" opacity=".8"/>
+                        <path d="M-10 46H124" stroke="#b9cadb" stroke-width="2"/>
+                        <path d="M6 37Q22 42 36 35Q49 43 64 34Q79 42 94 35Q108 41 117 37" fill="none" stroke="#bb8c5f" stroke-opacity=".75" stroke-width="1.4"/>
+                        <g>
+                          <circle cx="14" cy="40" r="3.2" fill="#e8b663"/><circle cx="31" cy="36" r="3.2" fill="#c64a37"/><circle cx="49" cy="39" r="3.2" fill="#75b39e"/><circle cx="67" cy="34" r="3.2" fill="#f1ca77"/><circle cx="85" cy="38" r="3.2" fill="#c64a37"/><circle cx="102" cy="37" r="3.2" fill="#75b39e"/>
+                        </g>
+                        <g filter="url(#fBlur4)" opacity=".65"><rect x="30" y="59" width="20" height="22" fill="#ffb75d"/><rect x="78" y="58" width="18" height="19" fill="#ffb75d"/></g>
+                        <rect x="30" y="59" width="20" height="23" rx="1.5" fill="url(#gWindow)"/>
+                        <path d="M40 59v23M30 70.5h20" stroke="#6a452b" stroke-width="2"/>
+                        <rect x="78" y="58" width="18" height="20" rx="1.5" fill="url(#gWindow)"/>
+                        <path d="M87 58v20M78 68h18" stroke="#6a452b" stroke-width="1.7"/>
+                        <path d="M57 76Q52 82 55 92V106H73V91Q75 81 68 76Z" fill="#2b2023"/>
+                        <path d="M58 106V92Q63 86 69 92V106" fill="#5d352d"/>
+                        <circle cx="69" cy="96" r="1.4" fill="#f3cb7a"/>
+                        <circle cx="63" cy="89" r="6" fill="none" stroke="#4d8165" stroke-width="3"/>
+                        <circle cx="59" cy="84" r="1.6" fill="#cb4939"/><circle cx="67" cy="87" r="1.4" fill="#cb4939"/>
+                        <rect x="20" y="97" width="12" height="9" rx="1.5" fill="#352727"/><rect x="88" y="96" width="12" height="9" rx="1.5" fill="#352727"/>
+                      </g>
+
+                      <!-- 教堂 -->
+                      <g transform="translate(342 303)">
+                        <ellipse cx="66" cy="90" rx="74" ry="66" fill="url(#gWarmHalo)" opacity=".58"/>
+                        <rect x="20" y="68" width="92" height="80" rx="2" fill="#293447"/>
+                        <path d="M8 74 66 21 124 74Z" fill="url(#gRoofSnow)"/>
+                        <path d="M8 74H124" stroke="#b9cbdc" stroke-width="2"/>
+                        <rect x="48" y="18" width="36" height="92" fill="#303b4e"/>
+                        <path d="M43 22 66-32 89 22Z" fill="#e4edf5"/>
+                        <path d="M66-32V-51M58-43H74" fill="none" stroke="#f5ce84" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M43 22 66-32 89 22" fill="none" stroke="#bccddd" stroke-width="1.2"/>
+                        <g filter="url(#fBlur4)" opacity=".75"><circle cx="66" cy="52" r="12" fill="#ffbd61"/><rect x="40" y="91" width="9" height="27" rx="4.5" fill="#ffbd61"/><rect x="84" y="91" width="9" height="27" rx="4.5" fill="#ffbd61"/></g>
+                        <circle cx="66" cy="52" r="10" fill="url(#gWindow)" stroke="#88623a" stroke-width="2"/>
+                        <path d="M66 42v20M56 52h20M59 45l14 14M73 45 59 59" stroke="#916435" stroke-width="1.2" opacity=".9"/>
+                        <rect x="40" y="91" width="9" height="27" rx="4.5" fill="url(#gWindow)"/>
+                        <rect x="84" y="91" width="9" height="27" rx="4.5" fill="url(#gWindow)"/>
+                        <path d="M55 131q0-15 11-15t11 15Z" fill="#211e26"/>
+                        <path d="M48 148H84" stroke="#d6e3ef" stroke-width="3" stroke-linecap="round"/>
+                        <rect x="103" y="54" width="10" height="26" fill="#232f40"/><path d="M103 54h10" stroke="#f0f5f9" stroke-width="4" stroke-linecap="round"/>
+                      </g>
+
+                      <!-- 松林 -->
+                      <use href="#gPine" transform="translate(99 333) scale(1.08)"/>
+                      <use href="#gPine" transform="translate(521 328) scale(1.12)"/>
+                      <use href="#gPine" transform="translate(161 412) scale(.63)"/>
+                      <use href="#gPine" transform="translate(447 414) scale(.68)"/>
+
+                      <!-- 通往邮局的小路与邮筒 -->
+                      <path d="M259 446C238 480 261 506 300 532 334 555 346 577 355 612H452C413 574 368 551 342 522 321 497 308 471 301 446Z" fill="url(#gPath)" opacity=".9"/>
+                      <path d="M277 460C267 485 292 512 327 538 356 560 375 582 388 608H413C384 572 347 551 322 526 300 504 290 481 291 460Z" fill="#edf4f9" opacity=".4"/>
+                      <g fill="#7f9db8" opacity=".5"><ellipse cx="294" cy="511" rx="3.8" ry="2"/><ellipse cx="307" cy="526" rx="4" ry="2.1"/><ellipse cx="326" cy="544" rx="4.3" ry="2.2"/><ellipse cx="344" cy="562" rx="4.8" ry="2.5"/></g>
+                      <g transform="translate(312 405)">
+                        <rect x="10" y="22" width="6" height="48" rx="2" fill="#322424"/>
+                        <rect x="0" y="4" width="30" height="23" rx="9" fill="#bd4534"/>
+                        <rect x="3" y="13" width="24" height="3" rx="1.5" fill="#7a2822" opacity=".8"/>
+                        <path d="M1 12Q4 2 15 2T30 10Q21 8 15 11 8 8 1 12Z" fill="#eff6fb"/>
+                        <path d="M27 5 34 0" stroke="#e6bc70" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="15" cy="19" r="1.5" fill="#f0c16f"/>
+                      </g>
+
+                      <!-- 雪人 -->
+                      <g transform="translate(401 472) scale(.6)">
+                        <ellipse cx="0" cy="74" rx="38" ry="8" fill="#7c9cb6" opacity=".35"/>
+                        <path d="M-22 22-45 2M-42 2l-10-6M-42 2l-2-12" fill="none" stroke="#563b30" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M23 18 46-4M44-4l10-4M44-4l0-11" fill="none" stroke="#563b30" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="0" cy="48" r="26" fill="#e4eef5"/>
+                        <circle cx="0" cy="15" r="18" fill="#eef5fa"/>
+                        <circle cx="0" cy="-12" r="14" fill="#f2f8fb"/>
+                        <path d="M-17 27Q0 36 18 26L20 35Q1 45-19 36Z" fill="#c34938"/>
+                        <path d="M11 34-2 57l-9-4" fill="#be4032"/>
+                        <rect x="-13" y="-33" width="26" height="6" rx="2" fill="#25303d"/>
+                        <rect x="-9" y="-55" width="18" height="24" rx="2" fill="#293646"/>
+                        <path d="M-5-25Q0-28 5-25" fill="none" stroke="#d9b26f" stroke-width="2"/>
+                        <circle cx="-5" cy="-14" r="1.5" fill="#1c2731"/><circle cx="5" cy="-14" r="1.5" fill="#1c2731"/>
+                        <path d="M0-11 12-7 0-5Z" fill="#e58f42"/>
+                        <g fill="#293646"><circle cx="0" cy="11" r="2"/><circle cx="0" cy="21" r="2"/><circle cx="0" cy="31" r="2"/></g>
+                      </g>
+
+                      <!-- 前景雪坡与灯光 -->
+                      <path d="M-20 541C82 502 158 530 244 548S425 539 506 509C552 493 591 502 620 517V630H-20Z" fill="url(#gSnowFront)"/>
+                      <path d="M-20 558C105 526 163 553 263 569S457 546 538 538" fill="none" stroke="#f6fbfe" stroke-opacity=".65" stroke-width="6"/>
+
+                      <!-- 路灯 -->
+                      <g transform="translate(346 416)">
+                        <circle cx="0" cy="-56" r="49" fill="url(#gLamp)" opacity=".7"/>
+                        <path d="M0 66V-36M-9-32H9M-10-32 0-47 10-32Z" fill="none" stroke="#253642" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="0" cy="-55" r="14" fill="#ffd785" opacity=".28" filter="url(#fBlur10)"/>
+                        <rect x="-6" y="-62" width="12" height="16" rx="3" fill="url(#gWindow)"/>
+                        <path d="M-7-63H7M0-67V-63" stroke="#253642" stroke-width="2" stroke-linecap="round"/>
+                      </g>
+                      <g fill="#f9fbfd" opacity=".75">
+                        <circle cx="50" cy="515" r="3"/><circle cx="131" cy="488" r="2.2"/><circle cx="230" cy="548" r="2.5"/><circle cx="495" cy="471" r="2.6"/><circle cx="543" cy="537" r="3.3"/><circle cx="323" cy="584" r="2.4"/>
+                      </g>
+                    </svg>
+                  </span>
+                  <span class="globe__snow" id="globeSnow" aria-hidden="true"></span>
+                  <span class="globe__glass-edge" aria-hidden="true"></span>
+                  <span class="globe__shine" aria-hidden="true"></span>
+                </span>
+                <span class="globe__collar" aria-hidden="true"></span>
+                <span class="globe__stand" aria-hidden="true">
+                  <span class="globe__stand-rim"></span>
+                  <span class="globe__plaque" data-bind="hero.globePlaque">NOËL · 2026</span>
+                  <span class="globe__stand-shine"></span>
+                </span>
+              </span>
+            </button>
+
+            <div class="globe-sparkles" aria-hidden="true">
+              <svg class="globe-spark globe-spark--a" viewBox="0 0 24 24"><use href="#i-spark"></use></svg>
+              <svg class="globe-spark globe-spark--b" viewBox="0 0 24 24"><use href="#i-spark"></use></svg>
+              <svg class="globe-spark globe-spark--c" viewBox="0 0 24 24"><use href="#i-star"></use></svg>
+            </div>
+          </div>
+          <p class="globe-hint">
+            <svg class="icon icon--small" aria-hidden="true"><use href="#i-snow"></use></svg>
+            <span data-bind="hero.globeHint">轻触水晶球，摇落一场雪</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="hero__foot">
+        <p class="hero__scroll-hint">
+          <span class="hero__scroll-line" aria-hidden="true"></span>
+          <span data-bind="hero.scrollHint">慢慢往下，还有一封信和六颗星愿</span>
+        </p>
+        <div class="countdown" id="countdown">
+          <div class="countdown__meta">
+            <span class="countdown__label" id="countdownLabel" data-bind="hero.countdownLabel">距离圣诞</span>
+            <span class="countdown__date"><span data-bind="meta.dateLabel">2026.12.25</span> · <span data-bind="hero.dateCaption">圣诞夜</span></span>
+          </div>
+          <div class="countdown__clock" id="countdownClock" role="timer" aria-label="距离圣诞节的倒计时">
+            <span class="countdown__unit"><strong id="cdDays">00</strong><small>天</small></span>
+            <span class="countdown__colon" aria-hidden="true">:</span>
+            <span class="countdown__unit"><strong id="cdHours">00</strong><small>时</small></span>
+            <span class="countdown__colon" aria-hidden="true">:</span>
+            <span class="countdown__unit"><strong id="cdMinutes">00</strong><small>分</small></span>
+            <span class="countdown__colon" aria-hidden="true">:</span>
+            <span class="countdown__unit"><strong id="cdSeconds">00</strong><small>秒</small></span>
+          </div>
+          <p class="countdown__today" id="countdownToday" hidden></p>
+        </div>
+      </div>
+
+      <div class="hero__snowdrift" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 73C160 31 297 92 458 66 625 39 715 105 883 77 1042 51 1214 14 1440 62V122H0Z" fill="#f4ecdf"/></svg>
+      </div>
+    </section>
+
+    <!-- ───────────── 手写信 ───────────── -->
+    <section class="letter section" id="letter" aria-labelledby="letterTitle">
+      <div class="section__inner">
+        <header class="section-heading section-heading--center">
+          <p class="eyebrow eyebrow--dark"><span class="eyebrow__line" aria-hidden="true"></span><span data-bind="letter.eyebrow">A LETTER FROM THE NORTH</span><span class="eyebrow__line" aria-hidden="true"></span></p>
+          <h2 class="section-title" id="letterTitle" data-bind="letter.sectionTitle">一封从雪国寄来的信</h2>
+          <p class="section-lead" data-bind="letter.sectionIntro">把这一年没来得及说的话，都折进这一页纸里。</p>
+        </header>
+
+        <div class="envelope-stage" id="envelopeStage">
+          <button class="envelope" id="envelopeButton" type="button" aria-expanded="false" aria-controls="letterPaper">
+            <span class="envelope__back" aria-hidden="true"></span>
+            <span class="envelope__letter-peek" aria-hidden="true">
+              <span class="envelope__peek-line"></span>
+              <span class="envelope__peek-line envelope__peek-line--short"></span>
+              <svg viewBox="0 0 24 24"><use href="#i-spark"></use></svg>
+            </span>
+            <span class="envelope__front" aria-hidden="true">
+              <span class="envelope__address">
+                <span class="envelope__to" data-bind="letter.envelopeTo">致 特别的你</span>
+                <span class="envelope__from">NORTH POLE · 25 DEC</span>
+              </span>
+              <span class="envelope__stamp">
+                <svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="18" fill="none" stroke="currentColor" stroke-width="1"/><path d="M21 8c.8 6.6 3.1 9.9 9.8 11.4-6.7 1.5-9 4.8-9.8 11.4-.8-6.6-3.1-9.9-9.8-11.4C17.9 17.9 20.2 14.6 21 8Z" fill="currentColor"/></svg>
+              </span>
+              <span class="envelope__postmark" aria-hidden="true"><span>NOËL</span><span>25 · 12</span></span>
+              <span class="envelope__flap" aria-hidden="true"></span>
+            </span>
+            <span class="envelope__wax" aria-hidden="true">
+              <span class="envelope__wax-ring"></span>
+              <span class="envelope__wax-letter">N</span>
+            </span>
+            <span class="sr-only">拆开来信</span>
+          </button>
+          <p class="envelope-hint">
+            <span class="envelope-hint__dot" aria-hidden="true"></span>
+            <span data-bind="letter.envelopeHint">轻触封蜡，拆开来信</span>
+          </p>
+        </div>
+
+        <article class="letter-paper" id="letterPaper" aria-labelledby="paperTitle" tabindex="-1" hidden>
+          <div class="letter-paper__grain" aria-hidden="true"></div>
+          <div class="letter-paper__top">
+            <span class="letter-paper__holly" aria-hidden="true"><svg class="icon"><use href="#i-flower"></use></svg></span>
+            <button class="letter-paper__close" id="letterClose" type="button">
+              <svg class="icon icon--small" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+              <span data-bind="letter.closeLabel">把信收好</span>
+            </button>
+          </div>
+          <p class="letter-paper__kicker" data-bind="letter.eyebrow">A LETTER FROM THE NORTH</p>
+          <h3 class="letter-paper__title" id="paperTitle" data-bind="letter.title">写给今晚的你</h3>
+          <div class="letter-paper__rule" aria-hidden="true"><span></span><svg viewBox="0 0 24 24"><use href="#i-spark"></use></svg><span></span></div>
+          <p class="letter-paper__greeting" data-bind="letter.greeting">亲爱的你：</p>
+          <div class="letter-paper__body" id="letterBody"></div>
+          <p class="letter-paper__closing" data-bind="letter.closing">圣诞快乐。
+愿你被这个冬天，温柔以待。</p>
+          <div class="letter-paper__signature">
+            <span data-bind="letter.signature">—— 在雪夜为你留灯的圣诞老人</span>
+            <small data-bind="letter.date">写于大雪落下的夜晚</small>
+          </div>
+          <p class="letter-paper__ps" data-bind="letter.ps">P.S. 听说，认真读完信的人，明天会收到一颗糖。</p>
+          <div class="letter-paper__stamp" aria-hidden="true">
+            <span>NOËL</span>
+            <small>2026 · 12 · 25</small>
+            <i>雪国邮局</i>
+          </div>
+          <div class="letter-paper__seal" aria-hidden="true"><span>N</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────────── 三件小事 ───────────── -->
+    <section class="rituals section" id="rituals" aria-labelledby="ritualsTitle">
+      <div class="rituals__ghost" aria-hidden="true">03</div>
+      <div class="section__inner rituals__inner">
+        <header class="section-heading rituals__heading">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span><span data-bind="moments.eyebrow">THREE LITTLE THINGS</span></p>
+          <h2 class="section-title" id="ritualsTitle" data-bind="moments.title">今晚，只做三件小事</h2>
+          <p class="section-lead" data-bind="moments.intro">不必把节日过得很满。留一点时间，给这些微小却发光的事。</p>
+          <div class="ritual-progress">
+            <span class="ritual-progress__label" data-bind="moments.progressLabel">今夜的仪式</span>
+            <span class="ritual-progress__count"><strong id="ritualCount">0</strong> / 3</span>
+            <span class="ritual-progress__track" aria-hidden="true"><i id="ritualBar"></i></span>
+          </div>
+          <p class="rituals__note">点一下卡片，就算真的把它完成了。<br>不需要向谁证明，今晚的快乐由你说了算。</p>
+        </header>
+
+        <ol class="ritual-list" id="ritualList" aria-live="polite"></ol>
+      </div>
+      <div class="rituals__deco rituals__deco--left" aria-hidden="true">
+        <svg viewBox="0 0 110 190"><path d="M55 12c3 35 13 49 48 58-35 9-45 23-48 58-3-35-13-49-48-58 35-9 45-23 48-58Z" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="55" cy="70" r="4" fill="currentColor"/></svg>
+      </div>
+      <div class="rituals__deco rituals__deco--right" aria-hidden="true">
+        <svg viewBox="0 0 140 170"><path d="M24 154C24 91 63 68 108 24M57 127c26-9 44-24 55-47M57 127c-16-21-23-41-22-64" fill="none" stroke="currentColor" stroke-width="1.2"/><g fill="currentColor"><ellipse cx="37" cy="107" rx="7" ry="16" transform="rotate(-37 37 107)"/><ellipse cx="82" cy="110" rx="6" ry="15" transform="rotate(32 82 110)"/><ellipse cx="85" cy="70" rx="5" ry="13" transform="rotate(32 85 70)"/><ellipse cx="47" cy="75" rx="5" ry="13" transform="rotate(-37 47 75)"/><circle cx="56" cy="132" r="5"/><circle cx="72" cy="120" r="5"/><circle cx="40" cy="129" r="4"/></g></svg>
+      </div>
+    </section>
+
+    <!-- ───────────── 六颗星愿 ───────────── -->
+    <section class="wishes section" id="wishes" aria-labelledby="wishesTitle">
+      <div class="wishes__stars" aria-hidden="true">
+        <span class="wishes__star wishes__star--one"></span>
+        <span class="wishes__star wishes__star--two"></span>
+        <span class="wishes__star wishes__star--three"></span>
+        <span class="wishes__moon"></span>
+      </div>
+      <div class="section__inner wishes__inner">
+        <header class="section-heading wishes__copy">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span><span data-bind="wishes.eyebrow">SIX LITTLE WISHES</span></p>
+          <h2 class="section-title" id="wishesTitle" data-bind="wishes.title">雪夜里，藏着六颗星愿</h2>
+          <p class="section-lead" data-bind="wishes.intro">轻点树上的彩球，拆开一句只属于今晚的悄悄话。</p>
+        </header>
+
+        <div class="wishes__tree-wrap">
+          <div class="wish-tree" id="wishTree">
+            <!-- 原创星愿树插画 -->
+            <svg class="wish-tree__svg" viewBox="0 0 520 560" aria-hidden="true" focusable="false">
+              <defs>
+                <radialGradient id="tgStarGlow">
+                  <stop offset="0" stop-color="#ffe2a1" stop-opacity=".65"/>
+                  <stop offset=".45" stop-color="#f3c06c" stop-opacity=".2"/>
+                  <stop offset="1" stop-color="#f3c06c" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="tgTree1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#2e6e62"/><stop offset="1" stop-color="#143d39"/>
+                </linearGradient>
+                <linearGradient id="tgTree2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#286558"/><stop offset="1" stop-color="#103532"/>
+                </linearGradient>
+                <linearGradient id="tgTree3" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#21594f"/><stop offset="1" stop-color="#0c2e2d"/>
+                </linearGradient>
+                <linearGradient id="tgTrunk" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#4e3026"/><stop offset="1" stop-color="#261a18"/>
+                </linearGradient>
+                <linearGradient id="tgGround" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#dbe9f3"/><stop offset="1" stop-color="#8baec9" stop-opacity=".24"/>
+                </linearGradient>
+                <filter id="tgBlur" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="9"/></filter>
+                <filter id="tgSmallBlur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3"/></filter>
+              </defs>
+
+              <!-- 月晕 -->
+              <circle cx="260" cy="46" r="116" fill="url(#tgStarGlow)" opacity=".7"/>
+
+              <!-- 雪地 -->
+              <ellipse cx="260" cy="521" rx="208" ry="32" fill="url(#tgGround)" opacity=".22"/>
+              <ellipse cx="260" cy="525" rx="192" ry="24" fill="#dbe8f1" opacity=".16"/>
+
+              <!-- 树干 -->
+              <rect x="245" y="450" width="30" height="76" rx="8" fill="url(#tgTrunk)"/>
+              <path d="M245 488v24q15 10 30 0v-24Z" fill="#1e1414" opacity=".45"/>
+
+              <!-- 三层树冠 -->
+              <path d="M260 66 184 204Q259 226 336 204Z" fill="url(#tgTree1)"/>
+              <path d="M260 144 132 356Q258 386 388 356Z" fill="url(#tgTree2)"/>
+              <path d="M260 270 78 485Q258 532 442 485Z" fill="url(#tgTree3)"/>
+
+              <!-- 枝条高光 -->
+              <g fill="none" stroke="#82bea7" stroke-width="1.5" stroke-linecap="round" opacity=".34">
+                <path d="M260 89 215 174M260 89 305 174M260 177 171 325M260 177 350 325M260 306 131 455M260 306 389 455"/>
+                <path d="M232 128 213 155M286 127 305 154M204 245 169 300M316 244 353 302M188 376 131 448M346 364 391 446"/>
+              </g>
+
+              <!-- 枝头积雪 -->
+              <g fill="#e7f0f7">
+                <path d="M188 198Q204 188 220 201 238 188 256 200 276 188 296 201 315 189 332 198L326 215Q259 232 194 215Z" opacity=".82"/>
+                <path d="M138 350Q156 336 177 352 197 337 219 351 241 338 263 352 286 338 309 351 333 337 353 351 370 340 384 350L376 371Q258 396 145 371Z" opacity=".76"/>
+                <path d="M88 480Q111 462 136 481 161 465 190 482 219 466 250 484 281 467 312 483 343 466 371 481 402 464 431 480L426 494Q259 530 96 494Z" opacity=".72"/>
+              </g>
+
+              <!-- 灯串 -->
+              <g>
+                <circle cx="221" cy="124" r="7.5" fill="#f3c875" opacity=".2" filter="url(#tgSmallBlur)"/><circle cx="221" cy="124" r="3.2" fill="#f8d68f"/>
+                <circle cx="292" cy="139" r="7.5" fill="#ffc581" opacity=".2" filter="url(#tgSmallBlur)"/><circle cx="292" cy="139" r="3.2" fill="#ffd28b"/>
+                <circle cx="193" cy="255" r="9" fill="#f3c875" opacity=".22" filter="url(#tgSmallBlur)"/><circle cx="193" cy="255" r="3.6" fill="#f7d187"/>
+                <circle cx="326" cy="265" r="9" fill="#ffa877" opacity=".2" filter="url(#tgSmallBlur)"/><circle cx="326" cy="265" r="3.6" fill="#ffb887"/>
+                <circle cx="159" cy="393" r="9" fill="#f3c875" opacity=".2" filter="url(#tgSmallBlur)"/><circle cx="159" cy="393" r="3.6" fill="#f7d187"/>
+                <circle cx="370" cy="406" r="9" fill="#ffa877" opacity=".2" filter="url(#tgSmallBlur)"/><circle cx="370" cy="406" r="3.6" fill="#ffb887"/>
+                <circle cx="226" cy="422" r="8" fill="#f3c875" opacity=".2" filter="url(#tgSmallBlur)"/><circle cx="226" cy="422" r="3.4" fill="#f7d187"/>
+                <circle cx="301" cy="470" r="7.5" fill="#91d9c5" opacity=".15" filter="url(#tgSmallBlur)"/><circle cx="301" cy="470" r="3.2" fill="#9fe0cf"/>
+                <path d="M203 116Q250 139 292 139M169 234Q248 279 334 264M112 370Q246 421 391 393M151 440Q267 475 388 448" fill="none" stroke="#e8c37d" stroke-width="1.1" opacity=".38"/>
+              </g>
+
+              <!-- 树顶星 -->
+              <g>
+                <circle cx="260" cy="42" r="53" fill="url(#tgStarGlow)" opacity=".9"/>
+                <path d="M260 4 268.5 26 291 28.5 274 43.5 279 66 260 54 241 66 246 43.5 229 28.5 251.5 26Z" fill="#f5cf86" filter="url(#tgBlur)" opacity=".7"/>
+                <path d="M260 7 268 27 289.5 29.5 273.5 44 278 64.5 260 53.5 242 64.5 246.5 44 230.5 29.5 252 27Z" fill="#f3cc82"/>
+                <path d="M260 15 265.5 29 280 30.5 269 40 272.5 54 260 46.5 247.5 54 251 40 240 30.5 254.5 29Z" fill="#fae4b1" opacity=".8"/>
+                <g fill="#fff5d7"><circle cx="191" cy="58" r="2"/><circle cx="329" cy="86" r="1.8"/><circle cx="92" cy="297" r="2.2"/><circle cx="422" cy="250" r="1.8"/><circle cx="60" cy="416" r="1.6"/><circle cx="459" cy="385" r="2.1"/></g>
+              </g>
+
+              <!-- 树下礼物 -->
+              <g>
+                <ellipse cx="111" cy="527" rx="52" ry="8" fill="#031418" opacity=".45"/>
+                <rect x="80" y="467" width="68" height="62" rx="5" fill="#a0372f"/>
+                <rect x="74" y="459" width="80" height="20" rx="4" fill="#c24b3d"/>
+                <rect x="110" y="459" width="13" height="70" fill="#eec984"/>
+                <path d="M117 458c-18-26-42-14-24 3-10-22 18-24 24 2 7-27 38-22 25-2-16-18-36-23-25-3Z" fill="#f0ce8b"/>
+                <path d="M87 477h62" stroke="#74251f" stroke-width="1.5" opacity=".3"/>
+              </g>
+              <g>
+                <ellipse cx="403" cy="536" rx="54" ry="8" fill="#031418" opacity=".42"/>
+                <rect x="368" y="479" width="74" height="57" rx="5" fill="#215a54"/>
+                <rect x="363" y="472" width="84" height="18" rx="4" fill="#2f776b"/>
+                <rect x="400" y="472" width="12" height="64" fill="#d9b772"/>
+                <path d="M406 471c-17-23-37-11-20 3-8-18 14-22 20 0 7-24 33-19 21-1-14-16-32-20-21-2Z" fill="#e8c787"/>
+                <path d="M375 490h60" stroke="#0b2928" stroke-width="1.5" opacity=".3"/>
+              </g>
+              <g fill="#e7f0f7" opacity=".6"><circle cx="105" cy="459" r="4"/><circle cx="360" cy="470" r="3.4"/><circle cx="444" cy="485" r="3"/></g>
+            </svg>
+            <div class="wish-tree__orbs" id="wishOrbs" role="group" aria-label="六颗星愿彩球"></div>
+          </div>
+        </div>
+
+        <div class="wish-card" id="wishCard" aria-live="polite">
+          <span class="wish-card__corner" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M14 16c0-6 5-9 11-6 7-6 15 5 7 11 4 8-5 15-12 9-8 4-14-5-7-11-3-2-3-4 1-3Z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="20" cy="17" r="2" fill="currentColor"/><circle cx="29" cy="15" r="2" fill="currentColor"/><circle cx="25" cy="24" r="2" fill="currentColor"/></svg>
+          </span>
+          <div class="wish-card__top">
+            <span class="wish-card__label" id="wishLabel">TO YOU</span>
+            <span class="wish-card__count" id="wishCount">— / 06</span>
+          </div>
+          <blockquote class="wish-card__quote" id="wishQuote">挑一颗喜欢的彩球，听听雪夜的悄悄话。</blockquote>
+          <p class="wish-card__hint" id="wishHint">每一颗，都为你亮着。</p>
+        </div>
+      </div>
+      <div class="wishes__snowline" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 56C190 5 355 85 540 45 766 0 888 81 1118 45 1260 24 1373 37 1440 58V92H0Z" fill="#1a0d12"/></svg>
+      </div>
+    </section>
+
+    <!-- ───────────── 结尾与页脚 ───────────── -->
+    <footer class="closing" id="closing" aria-labelledby="closingTitle">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track" id="marqueeTrack"></div>
+      </div>
+      <div class="closing__inner">
+        <p class="eyebrow eyebrow--center"><span class="eyebrow__line" aria-hidden="true"></span><span data-bind="closing.eyebrow">MAY YOUR DAYS BE MERRY &amp; BRIGHT</span><span class="eyebrow__line" aria-hidden="true"></span></p>
+        <h2 class="closing__title" id="closingTitle">
+          <span data-bind="closing.title">愿你的十二月</span>
+          <span class="closing__accent" data-bind="closing.titleAccent">有雪，有光，有盼头。</span>
+        </h2>
+        <p class="closing__note" data-bind="closing.note">如果今晚只能许一个愿望，那就愿你平安、自由、常常欢喜。</p>
+        <button class="btn btn--light" type="button" data-action="back-to-top">
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+          <span data-bind="closing.backToTopLabel">再看一眼雪景</span>
+        </button>
+        <div class="closing__ornament" aria-hidden="true">
+          <span></span><svg viewBox="0 0 24 24"><use href="#i-spark"></use></svg><span></span>
+        </div>
+      </div>
+      <div class="site-footer">
+        <div class="site-footer__brand">
+          <span class="site-footer__mark" aria-hidden="true">✦</span>
+          <span data-bind="closing.signature">雪夜来信 · 为特别的你而写</span>
+        </div>
+        <p class="site-footer__small" data-bind="closing.footerSmall">MADE WITH LOVE UNDER THE MISTLETOE · 2026</p>
+        <a class="admin-link" href="/admin">
+          <svg class="icon icon--small" aria-hidden="true"><use href="#i-lock"></use></svg>
+          <span data-bind="closing.adminLabel">内容后台</span>
+        </a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

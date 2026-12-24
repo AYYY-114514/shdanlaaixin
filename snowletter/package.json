@@ -1,0 +1,23 @@
+{
+  "name": "snowletter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "雪夜来信 — 可在手机打开、后台可改文案的原创圣诞互动贺卡网站",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "stop": "node scripts/stop.mjs",
+    "dev": "node --watch server.js",
+    "icons": "node scripts/generate-icons.mjs",
+    "qr": "node scripts/make-qr.mjs",
+    "test": "node tests/api.test.mjs",
+    "test:e2e": "node tests/e2e.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "qrcode": "^1.5.4"
+  }
+}

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d2b25"/>
+      <stop offset=".48" stop-color="#0b211c"/>
+      <stop offset="1" stop-color="#07131f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".28" cy=".2" r=".9">
+      <stop offset="0" stop-color="#b88350" stop-opacity=".34"/>
+      <stop offset=".5" stop-color="#b88350" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#b88350" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glass" cx=".35" cy=".28" r=".85">
+      <stop offset="0" stop-color="#2f647c"/>
+      <stop offset=".45" stop-color="#13395a"/>
+      <stop offset="1" stop-color="#061426"/>
+    </radialGradient>
+    <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fb"/>
+      <stop offset="1" stop-color="#a8c6dd"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fae1aa"/>
+      <stop offset=".48" stop-color="#d9ad68"/>
+      <stop offset="1" stop-color="#8e6636"/>
+    </linearGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#24483e"/>
+      <stop offset=".5" stop-color="#123328"/>
+      <stop offset="1" stop-color="#071b16"/>
+    </linearGradient>
+    <radialGradient id="wax" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#f0785e"/>
+      <stop offset=".5" stop-color="#c13d32"/>
+      <stop offset="1" stop-color="#7f1d1e"/>
+    </radialGradient>
+    <clipPath id="globeClip">
+      <circle cx="256" cy="230" r="151"/>
+    </clipPath>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#020908" flood-opacity=".48"/>
+    </filter>
+    <filter id="glowSoft" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="5" y="5" width="502" height="502" rx="107" fill="none" stroke="#f3d495" stroke-opacity=".28" stroke-width="6"/>
+  <rect width="512" height="512" rx="112" fill="url(#glow)"/>
+
+  <g fill="#f6dfac">
+    <circle cx="92" cy="104" r="4" opacity=".75"/>
+    <circle cx="418" cy="92" r="3" opacity=".65"/>
+    <circle cx="434" cy="164" r="2.3" opacity=".55"/>
+    <circle cx="84" cy="192" r="2.4" opacity=".48"/>
+    <path d="M405 128c.6 4.2 1.9 5.7 6.3 6.5-4.4.8-5.7 2.3-6.3 6.5-.6-4.2-1.9-5.7-6.3-6.5 4.4-.8 5.7-2.3 6.3-6.5Z" opacity=".85"/>
+    <path d="M104 274c.4 3.2 1.5 4.3 4.8 5-3.3.7-4.4 1.8-4.8 5-.4-3.2-1.5-4.3-4.8-5 3.3-.7 4.4-1.8 4.8-5Z" opacity=".55"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <!-- 底座 -->
+    <path d="M147 411Q256 447 365 411L385 454Q256 498 127 454Z" fill="url(#base)" stroke="#e6bb74" stroke-opacity=".55" stroke-width="5"/>
+    <ellipse cx="256" cy="376" rx="103" ry="26" fill="url(#gold)"/>
+    <ellipse cx="256" cy="371" rx="97" ry="21" fill="#193b30"/>
+    <rect x="187" y="420" width="138" height="38" rx="11" fill="url(#gold)"/>
+    <text x="256" y="446" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="23" font-weight="700" letter-spacing="3.5" fill="#2b2416">NOËL</text>
+
+    <!-- 水晶球 -->
+    <circle cx="256" cy="230" r="151" fill="url(#glass)"/>
+    <g clip-path="url(#globeClip)">
+      <circle cx="212" cy="138" r="58" fill="#ffe6ad" opacity=".12" filter="url(#glowSoft)"/>
+      <circle cx="206" cy="142" r="38" fill="#f6dfa7" opacity=".88"/>
+      <circle cx="193" cy="133" r="8" fill="#d3b17d" opacity=".5"/>
+      <circle cx="218" cy="156" r="11" fill="#d3b17d" opacity=".42"/>
+      <path d="M92 326Q160 286 231 315T424 313V420H92Z" fill="url(#snow)"/>
+      <path d="M92 339Q177 313 249 338T424 333V420H92Z" fill="#fff" opacity=".4"/>
+      <g transform="rotate(-7 256 240)">
+        <rect x="181" y="190" width="150" height="105" rx="10" fill="#f4e7d3"/>
+        <path d="M181 201 256 259 331 201V190H181Z" fill="#fff9ec"/>
+        <path d="M181 206 240 255 181 282ZM331 206 272 255 331 282Z" fill="#e6d2b5" opacity=".72"/>
+        <path d="M181 206 256 263 331 206" fill="none" stroke="#c5a575" stroke-width="4" stroke-linejoin="round" opacity=".72"/>
+        <circle cx="256" cy="249" r="26" fill="url(#wax)"/>
+        <circle cx="256" cy="249" r="18" fill="none" stroke="#f6d49d" stroke-opacity=".52" stroke-width="2.5"/>
+        <text x="256" y="258" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="29" font-weight="700" fill="#f9dfb5">N</text>
+      </g>
+      <g fill="#fffdf7" opacity=".9">
+        <circle cx="128" cy="238" r="5"/><circle cx="153" cy="280" r="3.2"/><circle cx="370" cy="222" r="4"/><circle cx="390" cy="274" r="2.8"/>
+        <circle cx="284" cy="116" r="3.2"/><circle cx="337" cy="150" r="2.2"/><circle cx="134" cy="182" r="2.4"/>
+        <path d="M345 105v16M337 113h16" stroke="#fffdf7" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M143 212v12M137 218h12" stroke="#fffdf7" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+      <!-- 玻璃反光 -->
+      <path d="M142 252A130 130 0 0 1 238 112" fill="none" stroke="#fff" stroke-opacity=".44" stroke-width="14" stroke-linecap="round"/>
+      <path d="M360 322A138 138 0 0 1 313 358" fill="none" stroke="#c5e4f4" stroke-opacity=".29" stroke-width="9" stroke-linecap="round"/>
+    </g>
+    <circle cx="256" cy="230" r="151" fill="none" stroke="url(#gold)" stroke-width="8"/>
+    <circle cx="256" cy="230" r="142" fill="none" stroke="#fff4d9" stroke-opacity=".17" stroke-width="2"/>
+
+    <!-- 水晶球下方的金色托环 -->
+    <path d="M195 363Q256 384 317 363L327 393Q256 415 185 393Z" fill="url(#gold)"/>
+  </g>
+
+  <!-- 吊牌小点，呼应“来信” -->
+  <g transform="translate(382 70) rotate(14)">
+    <path d="M0 0Q41-13 79 0" fill="none" stroke="#e8c786" stroke-width="4" stroke-linecap="round"/>
+    <rect x="32" y="0" width="61" height="80" rx="6" fill="#f6ead5"/>
+    <circle cx="62" cy="13" r="5" fill="#173429"/>
+    <path d="M62 28c1.8 11 5.5 15.7 17.3 18.2C67.5 48.7 63.8 53.4 62 64.4 60.2 53.4 56.5 48.7 44.7 46.2 56.5 43.7 60.2 39 62 28Z" fill="#b08243"/>
+  </g>
+</svg>
